@@ -1,0 +1,20 @@
+# This workflow creates a deliberately failing check run on every PR,
+# which is what RucioBot's failing-tests check looks for.
+# Run the bot locally against this repo once the PR is open and the check has run.
+
+name: RucioBot Test CI
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  failing-ci:
+    name: Failing CI (intentional)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate failing tests
+        run: |
+          echo "Simulating a failing test suite..."
+          exit 1
